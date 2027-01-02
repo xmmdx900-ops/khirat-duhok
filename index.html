@@ -139,7 +139,7 @@ article{transition:transform .35s ease,box-shadow .35s ease,scale .45s cubic-bez
 <section><h4>📦 المنتجات</h4><button class="main" id="addP">➕ إضافة منتج</button></section>
 <section><h4>🗂️ الأقسام</h4><button id="addC">➕ إضافة قسم</button><button id="renC">✏️ تعديل القسم المختار</button><button id="delC">🗑️ حذف القسم المختار</button><small>للتعديل أو الحذف اختر القسم من الشريط أولاً</small></section>
 <section><h4>🎨 الألوان</h4><button id="order"></button><button id="logos">شعارات الماركات</button><button id="ban">صور اللافتة</button><button id="noban">حذف اللافتة</button><button id="catColors">ألوان الأقسام</button><button id="colors">ألوان الموقع</button><button id="reset">الألوان الأصلية</button></section>
-<section><h4>⚙️ عام</h4><button id="offer">🔒 عرض خاص لمشتري</button><button id="con">📞 معلومات التواصل</button><button id="pass">🔑 تغيير الرمز</button><label class="btn">📂 استيراد ملف سابق<input id="imp" type="file" accept=".html" hidden></label></section>
+<section><h4>⚙️ عام</h4><button id="offer">🔒 عرض خاص لمشتري</button><button id="wipe" style="background:#c92a2a;color:#fff">⚠️ تصفير المنتجات</button><button id="con">📞 معلومات التواصل</button><button id="pass">🔑 تغيير الرمز</button><label class="btn">📂 استيراد ملف سابق<input id="imp" type="file" accept=".html" hidden></label></section>
 <button class="main" id="exp">💾 حفظ الموقع (تنزيل)</button><button id="out">خروج من الإعدادات</button></div>
 <img id="banner" alt="" hidden><div id="brands2"></div><input id="q" type="search"><nav><img id="mini" alt=""><div id="cats"></div></nav><div id="grid"></div>
 </main>
@@ -374,6 +374,12 @@ const queueSmooth=()=>{if(!busy){busy=true;requestAnimationFrame(smooth)}};
 addEventListener('scroll',queueSmooth,{passive:true});addEventListener('resize',queueSmooth);
 const prev=render;render=function(){prev();queueSmooth()};render();
 
+$('wipe').onclick=async()=>{
+ if(!data.items.length)return alert('لا توجد منتجات للحذف');
+ const f=await ask('⚠️ سيتم حذف '+data.items.length+' منتج. للتأكيد اكتب كلمة: حذف',[['w','كلمة التأكيد','']]);
+ if(!f)return;if(f.w.value.trim()!=='حذف')return alert('لم يتم الحذف، الكلمة غير صحيحة');
+ const a=el('a');a.href=URL.createObjectURL(new Blob(['<meta charset="utf-8"><script type="application/json" id="data">'+JSON.stringify(data).replace(/</g,'\\u003c')+'<\/script>'],{type:'text/html'}));a.download='backup.html';a.click();
+ data.items=[];cart.clear();count();brand='';persist()};
 </script>
 </body>
 </html>
